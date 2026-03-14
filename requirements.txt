@@ -1,0 +1,54 @@
+
+# Core dependencies
+google-adk>=0.3.0
+google-cloud-aiplatform[agent_engines,adk]>=1.112
+google-genai>=1.0
+
+# Data validation and settings
+pydantic>=2.0
+pydantic-settings>=2.0
+
+# Web framework (for local development/API)
+fastapi>=0.100
+uvicorn[standard]>=0.23
+
+# Logging
+python-json-logger>=2.0
+
+# Retry logic
+tenacity>=8.0
+
+# Image processing (for screen analysis)
+pillow>=10.0.0
+
+# HTTP client (for API calls)
+httpx>=0.25.0
+
+# Environment variables
+python-dotenv>=1.0.0
+
+# Async support
+anyio>=4.0.0
+
+# Type hints (runtime)
+typing-extensions>=4.8.0
+
+# Testing
+pytest>=7.0
+pytest-asyncio>=0.21
+pytest-cov>=4.0
+pytest-mock>=3.10.0
+
+# Code quality
+black>=23.0
+ruff>=0.1.0
+mypy>=1.0
+pre-commit>=3.0
+
+# Debugging
+ipdb>=0.13.0
+ipython>=8.0.0
+
+# Documentation
+mkdocs>=1.5.0
+mkdocs-material>=9.0.0

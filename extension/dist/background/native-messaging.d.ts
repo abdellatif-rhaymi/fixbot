@@ -1,0 +1,1 @@
+//# sourceMappingURL=native-messaging.d.ts.map

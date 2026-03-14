@@ -1,0 +1,34 @@
+{
+  "ticket_id": "SUP-2024-001",
+  "title": "Export mensuel sales - Timeout systématique",
+  "status": "resolved",
+  "priority": "high",
+  "category": "technical",
+  "created_at": "2024-01-15T09:23:00Z",
+  "resolved_at": "2024-01-15T14:45:00Z",
+  "resolution_time_hours": 5.4,
+  "customer": {
+    "user_id": "usr_4829",
+    "email": "marie.dupont@client.com",
+    "company": "Acme Corp",
+    "role": "sales_manager"
+  },
+  "problem_description": "Impossible d'exporter le rapport mensuel des ventes. Le système tourne pendant 30 secondes puis affiche 'Gateway Timeout'. Le rapport contient environ 15,000 lignes avec données des 12 derniers mois.",
+  "error_codes": ["GATEWAY_TIMEOUT", "EXPORT-001"],
+  "troubleshooting_steps": [
+    {
+      "step": 1,
+      "action": "Vérification taille rapport et période",
+      "result": "Rapport trop volumineux pour synchrone"
+    },
+    {
+      "step": 2,
+      "action": "Activation export asynchrone côté serveur",
+      "result": "Configuration modifiée, test OK"
+    }
+  ],
+  "solution": "Activation de l'export asynchrone pour rapports >10k lignes. Documentation utilisateur mise à jour pour expliquer la notification email à la fin du traitement.",
+  "csat_score": 5,
+  "tags": ["export", "timeout", "sales_report", "async_processing"],
+  "related_kb": ["KB-023", "KB-031"]
+}

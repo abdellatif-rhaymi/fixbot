@@ -1,0 +1,39 @@
+{
+  "workflows": [
+    {
+      "id": "wf_onboarding_new_client",
+      "name": "Onboarding Nouveau Client",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Créer compte CRM",
+          "automation": true,
+          "api_endpoint": "/crm/accounts"
+        },
+        {
+          "step": 2,
+          "action": "Envoyer email bienvenue",
+          "template": "welcome_v2",
+          "delay_hours": 0
+        },
+        {
+          "step": 3,
+          "action": "Assigner account manager",
+          "rule": "round_robin_by_region"
+        },
+        {
+          "step": 4,
+          "action": "Créer tâches onboarding",
+          "tasks": ["appel découverte", "demo produit", "setup technique"]
+        }
+      ],
+      "common_failures": [
+        {
+          "step": 3,
+          "error": "Aucun account manager disponible région",
+          "solution": "Notifier manager régional et assigner backup"
+        }
+      ]
+    }
+  ]
+}

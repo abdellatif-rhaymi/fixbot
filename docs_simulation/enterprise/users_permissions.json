@@ -1,0 +1,38 @@
+[
+  {
+    "user_id": "usr_1001",
+    "email": "jean.martin@company.com",
+    "department": "sales",
+    "role": "sales_manager",
+    "license_tier": "enterprise",
+    "permissions": {
+      "crm": ["read_all", "write_own", "export_unlimited"],
+      "reports": ["create", "schedule", "share"],
+      "api": ["access", "webhooks"],
+      "integrations": ["salesforce", "hubspot", "stripe"]
+    },
+    "restrictions": [],
+    "last_login": "2024-12-10T08:30:00Z"
+  },
+  {
+    "user_id": "usr_1002",
+    "email": "sophie.bernard@company.com",
+    "department": "sales",
+    "role": "sales_rep",
+    "license_tier": "standard",
+    "permissions": {
+      "crm": ["read_own_team", "write_own"],
+      "reports": ["view_team", "export_limited"],
+      "api": [],
+      "integrations": ["salesforce"]
+    },
+    "restrictions": ["no_bulk_export", "api_read_only", "max_1000_exports_day"],
+    "common_issues": [
+      {
+        "type": "export_limit",
+        "count": 3,
+        "last_date": "2024-12-05"
+      }
+    ]
+  }
+]

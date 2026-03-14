@@ -1,0 +1,23 @@
+{
+  "ticket_id": "SUP-2024-089",
+  "title": "Accès API HubSpot perdu après rotation clés",
+  "status": "resolved",
+  "priority": "critical",
+  "category": "integration",
+  "created_at": "2024-03-22T11:05:00Z",
+  "resolved_at": "2024-03-22T11:47:00Z",
+  "resolution_time_hours": 0.7,
+  "customer": {
+    "user_id": "usr_5521",
+    "email": "tech.lead@partner.com",
+    "company": "Partner Solutions",
+    "role": "admin"
+  },
+  "problem_description": "Toutes nos intégrations HubSpot sont en échec depuis ce matin 9h. Erreur 401 sur tous les endpoints. Le token semble avoir expiré mais nous n'avons reçu aucune notification de rotation.",
+  "error_codes": ["HUB-401-EXPIRED", "AUTHENTICATION_FAILURE"],
+  "diagnostic": "Rotation automatique des clés API HubSpot (policy 90 jours) déclenchée le 21/03 à minuit. Email notification envoyé mais dans spam.",
+  "solution": "Régénération token via dashboard HubSpot + mise à jour dans 3 environnements (prod, staging, demo). Configuration alerte Slack ajoutée pour prochaine rotation (20/06).",
+  "preventive_action": "Création procédure rotation clés API - checklist runbook",
+  "csat_score": 4,
+  "tags": ["hubspot", "api", "token", "rotation", "integration", "authentication"]
+}

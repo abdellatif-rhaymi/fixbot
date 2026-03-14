@@ -1,0 +1,141 @@
+/* Shadow DOM isolated styles */
+:host {
+  all: initial;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.fixbot-overlay-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2147483647;
+  overflow: hidden;
+}
+
+.annotation-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.annotations-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Highlight box */
+.fixbot-highlight {
+  position: absolute;
+  border: 3px solid #FF6B35;
+  border-radius: 4px;
+  box-shadow: 
+    0 0 0 9999px rgba(0, 0, 0, 0.4),
+    0 0 20px rgba(255, 107, 53, 0.6);
+  pointer-events: none;
+  animation: fixbot-pulse 2s ease-in-out infinite;
+}
+
+.fixbot-highlight-label {
+  position: absolute;
+  top: -35px;
+  left: 0;
+  background: #FF6B35;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+@keyframes fixbot-pulse {
+  0%, 100% { 
+    box-shadow: 
+      0 0 0 9999px rgba(0, 0, 0, 0.4),
+      0 0 20px rgba(255, 107, 53, 0.6);
+  }
+  50% { 
+    box-shadow: 
+      0 0 0 9999px rgba(0, 0, 0, 0.4),
+      0 0 40px rgba(255, 107, 53, 0.9);
+  }
+}
+
+/* Arrow SVG */
+.fixbot-arrow-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.fixbot-arrow-path {
+  fill: none;
+  stroke: #FF6B35;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  marker-end: url(#fixbot-arrowhead);
+}
+
+/* Toast notifications */
+.fixbot-toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #1a1a2e;
+  color: white;
+  padding: 16px 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  font-size: 14px;
+  max-width: 300px;
+  z-index: 2147483648;
+  animation: fixbot-slide-in 0.3s ease-out;
+}
+
+@keyframes fixbot-slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Listening indicator */
+.fixbot-listening {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  background: #FF6B35;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(255, 107, 53, 0.4);
+  animation: fixbot-listening-pulse 1.5s ease-in-out infinite;
+  z-index: 2147483648;
+}
+
+@keyframes fixbot-listening-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
